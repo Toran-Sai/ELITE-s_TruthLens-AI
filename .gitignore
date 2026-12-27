@@ -1,0 +1,8 @@
+.env
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+all_claims_results.json
+truthlens_audit_report.json
+.DS_Store
