@@ -1,0 +1,58 @@
+.stApp { background-color: #0b0f19; color: #e2e8f0; }
+
+.hero-banner {
+    background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 1.4rem 1.8rem;
+    margin-bottom: 1.25rem;
+}
+.hero-title { font-size: 1.85rem; font-weight: 700; color: #f8fafc; margin: 0; letter-spacing: -0.02em; }
+.hero-sub { color: #94a3b8; font-size: 0.95rem; margin-top: 0.35rem; }
+
+div[data-testid="stTextArea"] textarea {
+    background-color: #111827 !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 10px !important;
+    font-size: 0.95rem !important;
+}
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #111827;
+    border: 1px solid #1e293b !important;
+    border-radius: 12px !important;
+    padding: 0.25rem;
+}
+
+.kpi-card { background-color: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 1rem 1.2rem; }
+.kpi-label { color: #94a3b8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+.kpi-value { color: #f8fafc; font-size: 1.65rem; font-weight: 700; margin-top: 0.2rem; }
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.badge-supported { background-color: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+.badge-contradicted { background-color: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+.badge-insufficient { background-color: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+.badge-review {
+    background-color: rgba(139, 92, 246, 0.15);
+    color: #c4b5fd;
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    margin-left: 0.4rem;
+}
+
+.evidence-quote {
+    background-color: #0f172a;
+    border-left: 3px solid #3b82f6;
+    padding: 0.55rem 0.85rem;
+    border-radius: 0 8px 8px 0;
+    color: #cbd5e1;
+    font-size: 0.88rem;
+    margin: 0.35rem 0 0.75rem 0;
+}
