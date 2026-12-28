@@ -100,8 +100,13 @@ def verify_batch_with_llm(client: genai.Client, gathered_items: list[dict[str, A
         })
     return final_results
 
+async def verify_text_async(text: str, api_key: str | None = None) -> dict[str, Any]:
+    resolved_key = (api_key or os.environ.get("GEMINI_API_KEY", "")).strip()
+    if not resolved_key:
+        raise ValueError("A Gemini API key is required.")
 
-async def verify_text_async(text: str) -> dict[str, Any]:
+    t0 = time.perf_counter()
+    client = genai.Client(api_key=resolved_key)
     t0 = time.perf_counter()
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
@@ -128,5 +133,5 @@ async def verify_text_async(text: str) -> dict[str, Any]:
     }
 
 
-def verify_text(text: str) -> dict[str, Any]:
-    return asyncio.run(verify_text_async(text))
+def verify_text(text: str, api_key: str | None = None) -> dict[str, Any]:
+    return asyncio.run(verify_text_async(text, api_key=api_key))
