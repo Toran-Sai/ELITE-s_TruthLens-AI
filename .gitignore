@@ -6,3 +6,4 @@ __pycache__/
 all_claims_results.json
 truthlens_audit_report.json
 .DS_Store
+.pytest_cache/
