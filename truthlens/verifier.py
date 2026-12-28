@@ -107,14 +107,11 @@ async def verify_text_async(text: str, api_key: str | None = None) -> dict[str, 
 
     t0 = time.perf_counter()
     client = genai.Client(api_key=resolved_key)
-    t0 = time.perf_counter()
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
     claims = await asyncio.to_thread(extract_claims, client, text)
     if not claims:
         return {"elapsed_seconds": round(time.perf_counter() - t0, 2), "claims": []}
 
-    # Instantiate inside the active event loop so Streamlit reruns don't raise loop-binding errors
     search_semaphore = asyncio.Semaphore(4)
     async with httpx.AsyncClient() as http:
         gathered = await asyncio.gather(
