@@ -11,11 +11,20 @@ st.set_page_config(
 )
 inject_theme()
 
+
+def _load_sample() -> None:
+    st.session_state["audit_input"] = SAMPLES[st.session_state["chosen_sample"]]
+
+
+def _clear_audit() -> None:
+    st.session_state["audit_input"] = ""
+    st.session_state.pop("audit_report", None)
+
+
 with st.sidebar:
     st.markdown("### 🛡️ TruthLens Controls")
-    chosen_sample = st.selectbox("Sample Scenarios", list(SAMPLES.keys()))
-    if st.button("Load Sample", use_container_width=True):
-        st.session_state["audit_input"] = SAMPLES[chosen_sample]
+    st.selectbox("Sample Scenarios", list(SAMPLES.keys()), key="chosen_sample")
+    st.button("Load Sample", use_container_width=True, on_click=_load_sample)
 
     st.divider()
     st.markdown("### 🔎 Verdict Filters")
@@ -43,10 +52,7 @@ b1, b2, _ = st.columns([1.3, 1, 4])
 with b1:
     run_audit = st.button("▶ Run Verification", type="primary", use_container_width=True)
 with b2:
-    if st.button("Clear", use_container_width=True):
-        st.session_state["audit_input"] = ""
-        st.session_state.pop("audit_report", None)
-        st.rerun()
+    st.button("Clear", use_container_width=True, on_click=_clear_audit)
 
 if run_audit:
     if not text_to_verify.strip():
