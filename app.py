@@ -11,20 +11,6 @@ st.set_page_config(
 )
 inject_theme()
 
-with st.sidebar:
-    st.markdown("### 🔑 API Configuration")
-    user_api_key = st.text_input(
-        "Gemini API Key",
-        type="password",
-        placeholder="AIzaSy...",
-        help="Required. Your key is used only for this session and never stored.",
-    )
-    st.caption("Get a free key at [Google AI Studio](https://aistudio.google.com/apikey).")
-
-    st.divider()
-    st.markdown("### 🛡️ TruthLens Controls")
-    st.selectbox("Sample Scenarios", list(SAMPLES.keys()), key="chosen_sample")
-    st.button("Load Sample", use_container_width=True, on_click=_load_sample)
 
 def _load_sample() -> None:
     st.session_state["audit_input"] = SAMPLES[st.session_state["chosen_sample"]]
@@ -36,6 +22,16 @@ def _clear_audit() -> None:
 
 
 with st.sidebar:
+    st.markdown("### 🔑 API Configuration")
+    user_api_key = st.text_input(
+        "Gemini API Key",
+        type="password",
+        placeholder="AIzaSy...",
+        help="Required. Your key is used only for this session and never stored.",
+    )
+    st.caption("Get a free key at [Google AI Studio](https://aistudio.google.com/apikey).")
+
+    st.divider()
     st.markdown("### 🛡️ TruthLens Controls")
     st.selectbox("Sample Scenarios", list(SAMPLES.keys()), key="chosen_sample")
     st.button("Load Sample", use_container_width=True, on_click=_load_sample)
@@ -68,11 +64,6 @@ with b1:
 with b2:
     st.button("Clear", use_container_width=True, on_click=_clear_audit)
 
-if "run_count" not in st.session_state:
-    st.session_state["run_count"] = 0
-if "last_run_ts" not in st.session_state:
-    st.session_state["last_run_ts"] = 0.0
-
 if run_audit:
     if not user_api_key.strip():
         st.error("Please enter your Gemini API key in the sidebar to run verification.")
@@ -84,7 +75,7 @@ if run_audit:
                 st.session_state["audit_report"] = verify_text(text_to_verify, api_key=user_api_key)
         except Exception as exc:
             st.error(f"Verification failed (check that your Gemini API key is valid): {exc}")
-            
+
 if "audit_report" in st.session_state:
     report = st.session_state["audit_report"]
     render_kpis(report)
