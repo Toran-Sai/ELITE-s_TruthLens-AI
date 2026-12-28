@@ -1,6 +1,5 @@
 from truthlens.security import domain_authority, is_safe_public_url, safe_eval_math
 
-
 def test_safe_eval_math():
     assert safe_eval_math("24 * 60") == 1440.0
     assert safe_eval_math("3.14159 * 100") == 314.159
