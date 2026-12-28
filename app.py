@@ -11,15 +11,12 @@ st.set_page_config(
 )
 inject_theme()
 
-
 def _load_sample() -> None:
     st.session_state["audit_input"] = SAMPLES[st.session_state["chosen_sample"]]
-
 
 def _clear_audit() -> None:
     st.session_state["audit_input"] = ""
     st.session_state.pop("audit_report", None)
-
 
 with st.sidebar:
     st.markdown("### 🔑 API Configuration")
