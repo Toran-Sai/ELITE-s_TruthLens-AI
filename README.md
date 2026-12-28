@@ -1,5 +1,7 @@
 # TruthLens AI
 
+**Live Demo:** [https://elite-struthlens-ai-bwj8fszodbpa4ztu6g6s98.streamlit.app/]([https://your-app-name.streamlit.app](https://elite-struthlens-ai-bwj8fszodbpa4ztu6g6s98.streamlit.app/))
+
 A post-hoc fact-checking and claim auditing tool for LLM-generated text. TruthLens breaks down multi-sentence responses into atomic claims, pulls live evidence from Wikipedia and web search concurrently, checks arithmetic expressions safely using Python's `ast` module, and flags low-confidence results for human review.
 
 ![TruthLens AI Science & Geography Audit](assets/science-audit/1_1.png)
